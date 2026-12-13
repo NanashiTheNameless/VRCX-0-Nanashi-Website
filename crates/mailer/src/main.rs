@@ -162,6 +162,8 @@ async fn main() -> ExitCode {
         )
         .with_target(false)
         .init();
+    // ring provider deprecated in rustls 0.23.48 (no post-quantum KX); switching needs aws-lc-rs.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     let (socket, mailer) = match config() {
         Ok(config) => config,
@@ -200,6 +202,8 @@ mod tests {
     use tower::ServiceExt;
 
     fn mailer() -> Shared {
+        // ring provider deprecated in rustls 0.23.48 (no post-quantum KX); switching needs aws-lc-rs.
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
         Arc::new(Mailer {
             client: reqwest::Client::builder().https_only(true).build().unwrap(),

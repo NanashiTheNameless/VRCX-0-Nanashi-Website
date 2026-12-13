@@ -1518,6 +1518,8 @@ async fn lock(
 }
 
 async fn run(config: Config) -> Result<(), Box<dyn std::error::Error>> {
+    // ring provider deprecated in rustls 0.23.48 (no post-quantum KX); switching needs aws-lc-rs.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     std::fs::create_dir_all(&config.tmpfs)?;
     if !tmpfs(&config.tmpfs)? {

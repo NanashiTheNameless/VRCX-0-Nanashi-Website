@@ -298,6 +298,8 @@ mod tests {
 
     #[test]
     fn refuses_plain_http_endpoints_at_request_time() {
+        // ring provider deprecated in rustls 0.23.48 (no post-quantum KX); switching needs aws-lc-rs.
+        #[allow(deprecated)]
         let _ = rustls::crypto::ring::default_provider().install_default();
         let backend = S3Backend::new(&S3Config {
             endpoint: "http://127.0.0.1:1".parse().unwrap(),

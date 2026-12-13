@@ -39,6 +39,8 @@ async fn main() -> ExitCode {
         )
         .with_target(false)
         .init();
+    // ring provider deprecated in rustls 0.23.48 (no post-quantum KX); switching needs aws-lc-rs.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     let config = match Config::from_env() {
         Ok(config) => config,
