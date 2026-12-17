@@ -117,6 +117,7 @@ services:
   cloudflared:
     <<: *hardening
     image: cloudflare/cloudflared:latest
+    pull_policy: always
     command: tunnel --no-autoupdate --config /etc/cloudflared/config.yml run
     network_mode: bridge
     volumes:
