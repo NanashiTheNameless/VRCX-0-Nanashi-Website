@@ -10,14 +10,14 @@
   },
   "dependencies": {
     "@noble/ciphers": "^2.5.0",
-    "altcha": "^3.9.1",
+    "altcha": "^3.9.2",
     "@vitejs/plugin-react": "6.4.0",
     "hash-wasm": "^4.13.0",
-    "lucide-react": "1.96.0",
+    "lucide-react": "1.97.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "7.1.2",
-    "vite": "8.4.5",
+    "vite": "8.4.6",
     "zxcvbn": "^4.4.2"
   },
   "devDependencies": {
